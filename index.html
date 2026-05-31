@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Finance Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💰 Finance Manager</h1>
+
+<!-- FILTER -->
+<div class="box">
+<h3>📅 Filter by Date</h3>
+<input type="date" id="startDate">
+<input type="date" id="endDate">
+<button onclick="loadSummary()">Apply Filter</button>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-grid">
+
+<div class="card green">
+<h3>🏦 Balance</h3>
+<p id="balance"></p>
+</div>
+
+<div class="card blue">
+<h3>💰 Income</h3>
+<p id="income"></p>
+</div>
+
+<div class="card red">
+<h3>💸 Expense</h3>
+<p id="expense"></p>
+</div>
+
+<div class="card purple">
+<h3>📊 Assets</h3>
+<p id="assets"></p>
+</div>
+
+<div class="card orange">
+<h3>💵 Savings</h3>
+<p id="savings"></p>
+</div>
+
+</div>
+
+<!-- CHART -->
+<div class="box">
+<h2>📊 Expense Chart</h2>
+<div class="chart-box">
+<canvas id="expenseChart"></canvas>
+</div>
+</div>
+
+<!-- AI -->
+<div class="box ai">
+<h2>🤖 Smart AI Assistant</h2>
+
+<input id="aiQuestion" placeholder="Ask something...">
+<button onclick="askAI()">Ask</button>
+
+<div class="ai-suggestions">
+Try asking:
+<ul>
+<li>Where did I spend most?</li>
+<li>How much did I spend?</li>
+<li>Total income</li>
+<li>How much did I save?</li>
+<li>Which wallet used most?</li>
+<li>Total assets</li>
+</ul>
+</div>
+
+<p id="aiAnswer"></p>
+
+</div>
+
+<!-- ADD SECTION -->
+<div class="grid">
+
+<!-- WALLET -->
+<div class="box">
+<h2>💳 Wallet</h2>
+<select id="wallet"></select>
+</div>
+
+<!-- INCOME -->
+<div class="box">
+<h2>💰 Add Income</h2>
+<select id="source">
+<option>Salary</option>
+<option>Freelance</option>
+</select>
+<input id="income_amount" placeholder="Enter amount">
+<button onclick="addIncome()">Add Income</button>
+</div>
+
+<!-- EXPENSE -->
+<div class="box">
+<h2>💸 Add Expense</h2>
+<select id="category">
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Bills</option>
+</select>
+<input id="expense_amount" placeholder="Enter amount">
+<button class="danger" onclick="addExpense()">Add Expense</button>
+</div>
+
+<!-- ASSET -->
+<div class="box">
+<h2>🪙 Add Asset</h2>
+<input id="asset_type" placeholder="Gold / Car / Stocks">
+<input id="asset_value" placeholder="Value">
+<button onclick="addAsset()">Add Asset</button>
+</div>
+
+</div>
+
+<!-- TRANSACTION -->
+<div class="box">
+<h2>📜 Transaction History</h2>
+
+<table class="table" border="1">
+<thead>
+<tr>
+<th>Date</th>
+<th>Type</th>
+<th>Category</th>
+<th>Wallet</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="history"></tbody>
+</table>
+
+<div class="pagination">
+<button onclick="prevPage()">⬅ Previous</button>
+<span id="pageInfo"></span>
+<button onclick="nextPage()">Next ➡</button>
+</div>
+
+</div>
+
+<!-- ANALYTICS -->
+<div class="grid">
+
+<div class="box">
+<h2>📊 Expense Categories</h2>
+<pre id="categoryData"></pre>
+</div>
+
+<div class="box">
+<h2>💰 Income Sources</h2>
+<pre id="incomeSource"></pre>
+</div>
+
+<div class="box">
+<h2>🏦 Income by Wallet</h2>
+<pre id="incomeWallet"></pre>
+</div>
+
+<div class="box">
+<h2>🪙 Assets</h2>
+<pre id="assetData"></pre>
+</div>
+
+</div>
+
+</div>
+
+<script src="/static/script.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>
